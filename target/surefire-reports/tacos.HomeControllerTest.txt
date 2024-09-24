@@ -1,0 +1,9 @@
+-------------------------------------------------------------------------------
+Test set: tacos.HomeControllerTest
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 3.654 s <<< FAILURE! - in tacos.HomeControllerTest
+testHomePage  Time elapsed: 0.004 s  <<< ERROR!
+java.lang.IllegalStateException: Failed to load ApplicationContext
+Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'registrationController' defined in file [/home/piotr/IdeaProjects/taco-cloud/target/classes/tacos/security/RegistrationController.class]: Unsatisfied dependency expressed through constructor parameter 0; nested exception is org.springframework.beans.factory.NoSuchBeanDefinitionException: No qualifying bean of type 'tacos.data.UserRepository' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {}
+Caused by: org.springframework.beans.factory.NoSuchBeanDefinitionException: No qualifying bean of type 'tacos.data.UserRepository' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {}
+
