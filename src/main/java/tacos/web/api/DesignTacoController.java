@@ -24,6 +24,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
 import tacos.Order;
 import tacos.Taco;
 import tacos.data.OrderRepository;
@@ -77,17 +79,31 @@ public class DesignTacoController {
 	}
 	*/
 
+	/*
+	 * The last version of the method for non-reactive version of controller.
+	 *
 	@GetMapping("/recent")
-	public CollectionModel<TacoResource> /* Resources<> */ recentTacos() {
+	// Resources<>
+	public CollectionModel<TacoResource>  recentTacos() {
 		PageRequest page = PageRequest.of(0, 12, Sort.by("createdAt").descending());
 		Iterable<Taco> tacos = tacoRepo.findAll(page);
-		CollectionModel<TacoResource> /* Resources<> */ recentResources = new TacoResourceAssembler()
+		// Resources<>
+		CollectionModel<TacoResource>  recentResources = new TacoResourceAssembler()
 				.toCollectionModel(tacos);
 		recentResources.add(linkTo(methodOn(DesignTacoController.class).recentTacos())
 				.withRel("recents"));
 		return recentResources;
 	}
+	*/
 
+	@GetMapping("/recent")
+	public Flux<Taco> recentTacos() {
+		return tacoRepo.findAll().take(12);
+	}
+
+	/*
+	 * The last version of the method for non-reactive version of controller.
+	 *
 	@GetMapping("/{id}")
 	public ResponseEntity<Taco> tacoById(@PathVariable("id") Long id) {
 		Optional<Taco> optTaco = tacoRepo.findById(id);
@@ -96,18 +112,40 @@ public class DesignTacoController {
 		}
 		return new ResponseEntity<>(null, HttpStatus.NOT_FOUND);
 	}
+	 */
 
+	@GetMapping("/{id}")
+	public Mono<Taco> tacoById(@PathVariable("id") Long id) {
+		return tacoRepo.findById(id);
+	}
+
+	/*
+	 * The last version of the method for non-reactive version of controller.
+	 *
 	@PostMapping(consumes = "application/json")
 	@ResponseStatus(HttpStatus.CREATED)
 	public Taco postTaco(@RequestBody Taco taco) {
 		return tacoRepo.save(taco);
 	}
+	 */
 
+	@PostMapping(consumes="application/json")
+	@ResponseStatus(HttpStatus.CREATED)
+	public Mono<Taco> postTaco(@RequestBody Mono<Taco> tacoMono) {
+		return tacoRepo.saveAll(tacoMono).next();
+	}
+
+	/*
+	 * The non-reactive version of the method.
+	 */
 	@PutMapping("/{orderId}")
 	public Order putOrder(@RequestBody Order order) {
 		return repo.save(order);
 	}
 
+	/*
+	 * The non-reactive version of the method.
+	 */
 	@PatchMapping(path = "/{orderId}", consumes = "application/json")
 	public Order patchOrder(@PathVariable("orderId") Long orderId, @RequestBody Order patch) {
 		Order order = repo.findById(orderId).get();
@@ -138,6 +176,9 @@ public class DesignTacoController {
 		return repo.save(order);
 	}
 
+	/*
+	 * The non-reactive version of the method.
+	 */
 	@DeleteMapping("/{orderId}")
 	@ResponseStatus(code = HttpStatus.NO_CONTENT)
 	public void deleteOrder(@PathVariable("orderId") Long orderId) {
