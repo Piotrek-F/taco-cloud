@@ -10,6 +10,7 @@ import org.mockito.Mockito;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.reactive.server.WebTestClient;
 import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
 import tacos.Ingredient.Type;
 import tacos.data.OrderRepository;
 import tacos.data.TacoRepository;
@@ -32,24 +33,24 @@ public class DesignTacoControllerTest {
         TacoRepository tacoRepo = Mockito.mock(TacoRepository.class);
         when(tacoRepo.findAll()).thenReturn(tacoFlux);
 
-        OrderRepository orderRepository = Mockito.mock(OrderRepository.class);
+        OrderRepository orderRepo = Mockito.mock(OrderRepository.class);
 
         WebTestClient testClient = WebTestClient.bindToController(
-                new DesignTacoController(tacoRepo, orderRepository)).build();
+                new DesignTacoController(tacoRepo, orderRepo)).build();
 
         testClient.get().uri("/design/recent")
                 .exchange()
                 .expectStatus().isOk()
                 .expectBody()
-                    .jsonPath("$").isArray()
-                    .jsonPath("$").isNotEmpty()
-                    .jsonPath("$[0].id").isEqualTo(tacos[0].getId().toString())
-                    .jsonPath("$[0].name").isEqualTo("Taco 1")
-                    .jsonPath("$[1].id").isEqualTo(tacos[1].getId().toString())
-                    .jsonPath("$[1].name").isEqualTo("Taco 2")
-                    .jsonPath("$[11].id").isEqualTo(tacos[11].getId().toString())
-                    .jsonPath("$[11].name").isEqualTo("Taco 12")
-                    .jsonPath("$[12]").doesNotExist();
+                .jsonPath("$").isArray()
+                .jsonPath("$").isNotEmpty()
+                .jsonPath("$[0].id").isEqualTo(tacos[0].getId().toString())
+                .jsonPath("$[0].name").isEqualTo("Taco 1")
+                .jsonPath("$[1].id").isEqualTo(tacos[1].getId().toString())
+                .jsonPath("$[1].name").isEqualTo("Taco 2")
+                .jsonPath("$[11].id").isEqualTo(tacos[11].getId().toString())
+                .jsonPath("$[11].name").isEqualTo("Taco 12")
+                .jsonPath("$[12]").doesNotExist();
 
         testClient.get().uri("/design/recent")
                 .accept(MediaType.APPLICATION_JSON)
@@ -57,6 +58,31 @@ public class DesignTacoControllerTest {
                 .expectStatus().isOk()
                 .expectBodyList(Taco.class)
                 .contains(Arrays.copyOf(tacos, 12));
+    }
+
+    @Test
+    public void shouldSaveATaco() {
+        TacoRepository tacoRepo = Mockito.mock(TacoRepository.class);
+        Mono<Taco> unsavedTacoMono = Mono.just(testTaco(null));
+        Taco savedTaco = testTaco(null);
+        savedTaco.setId(1L);
+        Mono<Taco> savedTacoMono = Mono.just(savedTaco);
+
+        when(tacoRepo.save(any())).thenReturn(savedTacoMono);
+
+        OrderRepository orderRepo = Mockito.mock(OrderRepository.class);
+
+        WebTestClient testClient = WebTestClient.bindToController(
+                new DesignTacoController(tacoRepo, orderRepo)).build();
+
+        testClient.post()
+                .uri("/design")
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(unsavedTacoMono, Taco.class)
+                .exchange()
+                .expectStatus().isCreated()
+                .expectBody(Taco.class)
+                .isEqualTo(savedTaco);
     }
 
     private Taco testTaco(Long number) {
