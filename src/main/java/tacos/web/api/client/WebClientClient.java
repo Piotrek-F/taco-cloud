@@ -1,5 +1,6 @@
 package tacos.web.api.client;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
@@ -7,9 +8,12 @@ import tacos.Ingredient;
 
 public class WebClientClient {
 
+    @Autowired
+    WebClient webClient;
+
     // Get
 
-    public void getIngredientById(String ingredientId) {
+    public Mono<Ingredient> getIngredientById01(String ingredientId) {
         Mono<Ingredient> ingredient = WebClient.create()
                 .get()
                 .uri("http://localhost:8080/ingredients/{id}", ingredientId)
@@ -18,9 +22,10 @@ public class WebClientClient {
 
         ingredient.subscribe(i -> {});  // The body of the lambda method should contain instructions to process
                                         // ingredient contained in the Mono object.
+        return ingredient;
     }
 
-    public void getIngredients() {
+    public Flux<Ingredient> getIngredients() {
         Flux<Ingredient> ingredients = WebClient.create()
                 .get()
                 .uri("http://localhost:8080/ingredients")
@@ -28,5 +33,17 @@ public class WebClientClient {
                 .bodyToFlux(Ingredient.class);
 
         ingredients.subscribe(i -> {});
+        return ingredients;
+    }
+
+    public Mono<Ingredient> getIngredientById02(String ingredientId) {
+        Mono<Ingredient> ingredient = webClient
+                .get()
+                .uri("/ingredients/{id}", ingredientId)
+                .retrieve()
+                .bodyToMono(Ingredient.class);
+
+        ingredient.subscribe(i -> {});
+        return ingredient;
     }
 }
