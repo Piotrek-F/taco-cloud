@@ -1,0 +1,119 @@
+package tacos.web.api.client;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.reactive.function.client.WebClient;
+import reactor.core.publisher.Flux;
+import reactor.core.publisher.Mono;
+import tacos.Ingredient;
+
+import java.time.Duration;
+
+public class WebClientClient {
+
+    @Autowired
+    WebClient webClient;
+
+    // Get
+
+    public Mono<Ingredient> getIngredientById01(String ingredientId) {
+        Mono<Ingredient> ingredient = WebClient.create()
+                .get()
+                .uri("http://localhost:8080/ingredients/{id}", ingredientId)
+                .retrieve()
+                .bodyToMono(Ingredient.class);
+
+        ingredient.subscribe(i -> {});  // The body of the lambda method should contain instructions to process
+                                        // ingredient contained in the Mono object.
+        return ingredient;
+    }
+
+    public Mono<Ingredient> getIngredientById02(String ingredientId) {
+        Mono<Ingredient> ingredient = webClient
+                .get()
+                .uri("/ingredients/{id}", ingredientId)
+                .retrieve()
+                .bodyToMono(Ingredient.class);
+
+        ingredient.subscribe(i -> {});
+        return ingredient;
+    }
+
+    public Flux<Ingredient> getIngredients01() {
+        Flux<Ingredient> ingredients = WebClient.create()
+                .get()
+                .uri("http://localhost:8080/ingredients")
+                .retrieve()
+                .bodyToFlux(Ingredient.class);
+
+        ingredients.subscribe(i -> {});
+        return ingredients;
+    }
+
+    public Flux<Ingredient> getIngredients02() {
+        Flux<Ingredient> ingredients = WebClient.create()
+                .get()
+                .uri("http://localhost:8080/ingredients")
+                .retrieve()
+                .bodyToFlux(Ingredient.class);
+
+        ingredients
+                .timeout(Duration.ofSeconds(1))
+                .subscribe(
+                        i -> {},
+                        e -> {
+                            // Obsługa błędu po upłynięciu określonego czasu.
+                        });
+        return ingredients;
+    }
+
+    // Post
+
+    Mono<Ingredient> createIngredient(Mono<Ingredient> ingredientMono) {
+        Mono<Ingredient> result = webClient
+                .post()
+                .uri("/ingredients")
+                .body(ingredientMono, Ingredient.class)
+                .retrieve()
+                .bodyToMono(Ingredient.class);
+
+        result.subscribe(i -> {});
+        return result;
+    }
+
+    Mono<Ingredient> createIngredient(Ingredient ingredient) {
+        Mono<Ingredient> result = webClient
+                .post()
+                .uri("/ingredients")
+                .syncBody(ingredient)
+                .retrieve()
+                .bodyToMono(Ingredient.class);
+
+        result.subscribe(i -> {});
+        return result;
+    }
+
+    // Put
+
+    void updateIngredient(Ingredient ingredient) {
+        Mono<Void> result = webClient
+                .put()
+                .uri("/ingredients/{id}", ingredient.getId())
+                .syncBody(ingredient)
+                .retrieve()
+                .bodyToMono(Void.class);
+
+        result.subscribe();
+    }
+
+    // Delete
+
+    void deleteIngredient(String ingredientId) {
+        Mono<Void> result = webClient
+                .delete()
+                .uri("/ingredients/{id}", ingredientId)
+                .retrieve()
+                .bodyToMono(Void.class);
+
+        result.subscribe();
+    }
+}
