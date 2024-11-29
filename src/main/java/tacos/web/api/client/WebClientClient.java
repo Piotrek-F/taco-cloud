@@ -94,7 +94,7 @@ public class WebClientClient {
 
     // Put
 
-    Mono<Void> updateIngredient(Ingredient ingredient) {
+    void updateIngredient(Ingredient ingredient) {
         Mono<Void> result = webClient
                 .put()
                 .uri("/ingredients/{id}", ingredient.getId())
@@ -103,6 +103,17 @@ public class WebClientClient {
                 .bodyToMono(Void.class);
 
         result.subscribe();
-        return result;
+    }
+
+    // Delete
+
+    void deleteIngredient(String ingredientId) {
+        Mono<Void> result = webClient
+                .delete()
+                .uri("/ingredients/{id}", ingredientId)
+                .retrieve()
+                .bodyToMono(Void.class);
+
+        result.subscribe();
     }
 }
