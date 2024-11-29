@@ -65,4 +65,44 @@ public class WebClientClient {
                         });
         return ingredients;
     }
+
+    // Post
+
+    Mono<Ingredient> createIngredient(Mono<Ingredient> ingredientMono) {
+        Mono<Ingredient> result = webClient
+                .post()
+                .uri("/ingredients")
+                .body(ingredientMono, Ingredient.class)
+                .retrieve()
+                .bodyToMono(Ingredient.class);
+
+        result.subscribe(i -> {});
+        return result;
+    }
+
+    Mono<Ingredient> createIngredient(Ingredient ingredient) {
+        Mono<Ingredient> result = webClient
+                .post()
+                .uri("/ingredients")
+                .syncBody(ingredient)
+                .retrieve()
+                .bodyToMono(Ingredient.class);
+
+        result.subscribe(i -> {});
+        return result;
+    }
+
+    // Put
+
+    Mono<Void> updateIngredient(Ingredient ingredient) {
+        Mono<Void> result = webClient
+                .put()
+                .uri("/ingredients/{id}", ingredient.getId())
+                .syncBody(ingredient)
+                .retrieve()
+                .bodyToMono(Void.class);
+
+        result.subscribe();
+        return result;
+    }
 }
