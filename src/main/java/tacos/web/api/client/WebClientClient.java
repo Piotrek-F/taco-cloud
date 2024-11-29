@@ -6,6 +6,8 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import tacos.Ingredient;
 
+import java.time.Duration;
+
 public class WebClientClient {
 
     @Autowired
@@ -25,7 +27,18 @@ public class WebClientClient {
         return ingredient;
     }
 
-    public Flux<Ingredient> getIngredients() {
+    public Mono<Ingredient> getIngredientById02(String ingredientId) {
+        Mono<Ingredient> ingredient = webClient
+                .get()
+                .uri("/ingredients/{id}", ingredientId)
+                .retrieve()
+                .bodyToMono(Ingredient.class);
+
+        ingredient.subscribe(i -> {});
+        return ingredient;
+    }
+
+    public Flux<Ingredient> getIngredients01() {
         Flux<Ingredient> ingredients = WebClient.create()
                 .get()
                 .uri("http://localhost:8080/ingredients")
@@ -36,14 +49,20 @@ public class WebClientClient {
         return ingredients;
     }
 
-    public Mono<Ingredient> getIngredientById02(String ingredientId) {
-        Mono<Ingredient> ingredient = webClient
+    public Flux<Ingredient> getIngredients02() {
+        Flux<Ingredient> ingredients = WebClient.create()
                 .get()
-                .uri("/ingredients/{id}", ingredientId)
+                .uri("http://localhost:8080/ingredients")
                 .retrieve()
-                .bodyToMono(Ingredient.class);
+                .bodyToFlux(Ingredient.class);
 
-        ingredient.subscribe(i -> {});
-        return ingredient;
+        ingredients
+                .timeout(Duration.ofSeconds(1))
+                .subscribe(
+                        i -> {},
+                        e -> {
+                            // Obsługa błędu po upłynięciu określonego czasu.
+                        });
+        return ingredients;
     }
 }
