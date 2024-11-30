@@ -23,8 +23,9 @@ public class WebClientClient {
                 .retrieve()
                 .bodyToMono(Ingredient.class);
 
-        ingredient.subscribe(i -> {});  // The body of the lambda method should contain instructions to process
-                                        // ingredient contained in the Mono object.
+        ingredient.subscribe(i -> {
+        });  // The body of the lambda method should contain instructions to process
+        // ingredient contained in the Mono object.
         return ingredient;
     }
 
@@ -35,7 +36,8 @@ public class WebClientClient {
                 .retrieve()
                 .bodyToMono(Ingredient.class);
 
-        ingredient.subscribe(i -> {});
+        ingredient.subscribe(i -> {
+        });
         return ingredient;
     }
 
@@ -94,6 +96,46 @@ public class WebClientClient {
         return ingredientMono;
     }
 
+    public Mono<Ingredient> getIngredientById06(String ingredientId) {
+        Mono<Ingredient> ingredientMono = webClient
+                .get()
+                .uri("/ingredients/{id}", ingredientId)
+                .exchange()
+                .flatMap(cr -> cr.bodyToMono(Ingredient.class));
+
+        ingredientMono.subscribe(
+                ingredient -> {
+                    // Obsługa składnika taco
+                },
+                error -> {
+                    // Obsługa błędu
+                });
+        return ingredientMono;
+    }
+
+    public Mono<Ingredient> getIngredientById07(String ingredientId) {
+        Mono<Ingredient> ingredientMono = webClient
+                .get()
+                .uri("/ingredients/{id}", ingredientId)
+                .exchange()
+                .flatMap(cr -> {
+                    if (cr.headers().header("X_UNAVAILABLE").contains("true")) {
+                        return Mono.empty();
+                    }
+                    return Mono.just(cr);
+                })
+                .flatMap(cr -> cr.bodyToMono(Ingredient.class));
+
+        ingredientMono.subscribe(
+                ingredient -> {
+                    // Obsługa składnika taco
+                },
+                error -> {
+                    // Obsługa błędu
+                });
+        return ingredientMono;
+    }
+
     public Flux<Ingredient> getIngredients01() {
         Flux<Ingredient> ingredients = WebClient.create()
                 .get()
@@ -101,7 +143,8 @@ public class WebClientClient {
                 .retrieve()
                 .bodyToFlux(Ingredient.class);
 
-        ingredients.subscribe(i -> {});
+        ingredients.subscribe(i -> {
+        });
         return ingredients;
     }
 
@@ -115,7 +158,8 @@ public class WebClientClient {
         ingredients
                 .timeout(Duration.ofSeconds(1))
                 .subscribe(
-                        i -> {},
+                        i -> {
+                        },
                         e -> {
                             // Obsługa błędu po upłynięciu określonego czasu.
                         });
@@ -132,7 +176,8 @@ public class WebClientClient {
                 .retrieve()
                 .bodyToMono(Ingredient.class);
 
-        result.subscribe(i -> {});
+        result.subscribe(i -> {
+        });
         return result;
     }
 
@@ -144,7 +189,8 @@ public class WebClientClient {
                 .retrieve()
                 .bodyToMono(Ingredient.class);
 
-        result.subscribe(i -> {});
+        result.subscribe(i -> {
+        });
         return result;
     }
 
