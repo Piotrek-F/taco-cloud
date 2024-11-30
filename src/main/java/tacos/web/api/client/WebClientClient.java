@@ -1,6 +1,7 @@
 package tacos.web.api.client;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
@@ -36,6 +37,61 @@ public class WebClientClient {
 
         ingredient.subscribe(i -> {});
         return ingredient;
+    }
+
+    public Mono<Ingredient> getIngredientById03(String ingredientId) {
+        Mono<Ingredient> ingredientMono = webClient
+                .get()
+                .uri("/ingredients/{id}", ingredientId)
+                .retrieve()
+                .bodyToMono(Ingredient.class);
+
+        ingredientMono.subscribe(
+                ingredient -> {
+                    // Obsługa składnika taco
+                },
+                error -> {
+                    // Obsługa błędu
+                });
+        return ingredientMono;
+    }
+
+    public Mono<Ingredient> getIngredientById04(String ingredientId) {
+        Mono<Ingredient> ingredientMono = webClient
+                .get()
+                .uri("/ingredients/{id}", ingredientId)
+                .retrieve()
+                .onStatus(HttpStatus::is4xxClientError,
+                        response -> Mono.just(new UknownIngredientException()))
+                .bodyToMono(Ingredient.class);
+
+        ingredientMono.subscribe(
+                ingredient -> {
+                    // Obsługa składnika taco
+                },
+                error -> {
+                    // Obsługa błędu
+                });
+        return ingredientMono;
+    }
+
+    public Mono<Ingredient> getIngredientById05(String ingredientId) {
+        Mono<Ingredient> ingredientMono = webClient
+                .get()
+                .uri("/ingredients/{id}", ingredientId)
+                .retrieve()
+                .onStatus(status -> status == HttpStatus.NOT_FOUND,
+                        response -> Mono.just(new UknownIngredientException()))
+                .bodyToMono(Ingredient.class);
+
+        ingredientMono.subscribe(
+                ingredient -> {
+                    // Obsługa składnika taco
+                },
+                error -> {
+                    // Obsługa błędu
+                });
+        return ingredientMono;
     }
 
     public Flux<Ingredient> getIngredients01() {
