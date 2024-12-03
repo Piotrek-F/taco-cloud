@@ -26,6 +26,8 @@ public class WebClientClient {
         ingredient.subscribe(i -> {
         });  // The body of the lambda method should contain instructions to process
         // ingredient contained in the Mono object.
+        // Subscription is done before return. Maybe it's an error. Maybe it should be done after return by the client
+        // of this method. It's done just like in the code in the book.
         return ingredient;
     }
 
@@ -37,7 +39,7 @@ public class WebClientClient {
                 .bodyToMono(Ingredient.class);
 
         ingredient.subscribe(i -> {
-        });
+        }); // See the comment in this place in the getIngredientById01() method.
         return ingredient;
     }
 
@@ -50,11 +52,11 @@ public class WebClientClient {
 
         ingredientMono.subscribe(
                 ingredient -> {
-                    // Obsługa składnika taco
+                    // Taco ingredient handling
                 },
                 error -> {
-                    // Obsługa błędu
-                });
+                    // Error handling
+                }); // See the comment in this place in the getIngredientById01() method.
         return ingredientMono;
     }
 
@@ -69,11 +71,11 @@ public class WebClientClient {
 
         ingredientMono.subscribe(
                 ingredient -> {
-                    // Obsługa składnika taco
+                    // Taco ingredient handling
                 },
                 error -> {
-                    // Obsługa błędu
-                });
+                    // Error handling
+                }); // See the comment in this place in the getIngredientById01() method.
         return ingredientMono;
     }
 
@@ -88,11 +90,11 @@ public class WebClientClient {
 
         ingredientMono.subscribe(
                 ingredient -> {
-                    // Obsługa składnika taco
+                    // Taco ingredient handling
                 },
                 error -> {
-                    // Obsługa błędu
-                });
+                    // Error handling
+                }); // See the comment in this place in the getIngredientById01() method.
         return ingredientMono;
     }
 
@@ -105,11 +107,11 @@ public class WebClientClient {
 
         ingredientMono.subscribe(
                 ingredient -> {
-                    // Obsługa składnika taco
+                    // Taco ingredient handling
                 },
                 error -> {
-                    // Obsługa błędu
-                });
+                    // Error handling
+                }); // See the comment in this place in the getIngredientById01() method.
         return ingredientMono;
     }
 
@@ -128,11 +130,11 @@ public class WebClientClient {
 
         ingredientMono.subscribe(
                 ingredient -> {
-                    // Obsługa składnika taco
+                    // Taco ingredient handling
                 },
                 error -> {
-                    // Obsługa błędu
-                });
+                    // Error handling
+                }); // See the comment in this place in the getIngredientById01() method.
         return ingredientMono;
     }
 
@@ -144,7 +146,7 @@ public class WebClientClient {
                 .bodyToFlux(Ingredient.class);
 
         ingredients.subscribe(i -> {
-        });
+        }); // See the comment in this place in the getIngredientById01() method.
         return ingredients;
     }
 
@@ -161,8 +163,8 @@ public class WebClientClient {
                         i -> {
                         },
                         e -> {
-                            // Obsługa błędu po upłynięciu określonego czasu.
-                        });
+                            // Error handling after the specified time has elapsed.
+                        }); // See the comment in this place in the getIngredientById01() method.
         return ingredients;
     }
 
@@ -177,7 +179,7 @@ public class WebClientClient {
                 .bodyToMono(Ingredient.class);
 
         result.subscribe(i -> {
-        });
+        }); // See the comment in this place in the getIngredientById01() method.
         return result;
     }
 
@@ -190,7 +192,7 @@ public class WebClientClient {
                 .bodyToMono(Ingredient.class);
 
         result.subscribe(i -> {
-        });
+        }); // See the comment in this place in the getIngredientById01() method.
         return result;
     }
 
@@ -204,7 +206,7 @@ public class WebClientClient {
                 .retrieve()
                 .bodyToMono(Void.class);
 
-        result.subscribe();
+        result.subscribe(); // See the comment in this place in the getIngredientById01() method.
     }
 
     // Delete
@@ -216,6 +218,6 @@ public class WebClientClient {
                 .retrieve()
                 .bodyToMono(Void.class);
 
-        result.subscribe();
+        result.subscribe(); // See the comment in this place in the getIngredientById01() method.
     }
 }
