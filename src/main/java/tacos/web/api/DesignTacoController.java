@@ -29,7 +29,7 @@ import reactor.core.publisher.Mono;
 import tacos.Order;
 import tacos.Taco;
 import tacos.data.OrderRepository;
-import tacos.data.TacoRepository;
+import tacos.data.reactive.TacoRepository;
 
 @RestController
 @RequestMapping(path = "/design", produces = "application/json")

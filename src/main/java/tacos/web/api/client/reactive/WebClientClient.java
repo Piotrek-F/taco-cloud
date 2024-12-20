@@ -1,4 +1,4 @@
-package tacos.web.api.client;
+package tacos.web.api.client.reactive;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -6,6 +6,7 @@ import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import tacos.Ingredient;
+import tacos.web.api.client.UknownIngredientException;
 
 import java.time.Duration;
 

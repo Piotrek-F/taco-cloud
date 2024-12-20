@@ -1,4 +1,4 @@
-package tacos.web.api.client;
+package tacos.web.api.client.reactive;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

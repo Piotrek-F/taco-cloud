@@ -6,7 +6,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.function.*;
 import reactor.core.publisher.Mono;
 import tacos.Taco;
-import tacos.data.TacoRepository;
+import tacos.data.reactive.TacoRepository;
 
 import javax.servlet.ServletException;
 import java.io.IOException;

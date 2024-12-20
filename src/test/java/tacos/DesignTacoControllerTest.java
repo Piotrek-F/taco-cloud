@@ -16,7 +16,7 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import tacos.Ingredient.Type;
 import tacos.data.OrderRepository;
-import tacos.data.TacoRepository;
+import tacos.data.reactive.TacoRepository;
 import tacos.web.api.DesignTacoController;
 
 public class DesignTacoControllerTest {
@@ -39,7 +39,8 @@ public class DesignTacoControllerTest {
         OrderRepository orderRepo = Mockito.mock(OrderRepository.class);
 
         WebTestClient testClient = WebTestClient.bindToController(
-                new DesignTacoController(tacoRepo, orderRepo)).build();
+                        new DesignTacoController(tacoRepo, orderRepo))
+                .build();
 
         testClient.get().uri("/design/recent")
                 .exchange()
@@ -76,7 +77,8 @@ public class DesignTacoControllerTest {
         OrderRepository orderRepo = Mockito.mock(OrderRepository.class);
 
         WebTestClient testClient = WebTestClient.bindToController(
-                new DesignTacoController(tacoRepo, orderRepo)).build();
+                        new DesignTacoController(tacoRepo, orderRepo))
+                .build();
 
         testClient.post()
                 .uri("/design")
