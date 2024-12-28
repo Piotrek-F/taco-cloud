@@ -1,10 +1,11 @@
 package tacos.data.reactive;
 
-import org.springframework.data.cassandra.repository.ReactiveCassandraRepository;
+//import org.springframework.data.cassandra.repository.ReactiveCassandraRepository;     // For Spring Data Cassandra
+import org.springframework.data.mongodb.repository.ReactiveMongoRepository;             // For Spring Data MongoDB
 import tacos.Order;
 
-import java.util.UUID;
+//import java.util.UUID;                                                                // For Spring Data Cassandra
 
-public interface OrderRepository extends ReactiveCassandraRepository<Order, UUID> {
-
+//public interface OrderRepository extends ReactiveCassandraRepository<Order, UUID> {   // For Spring Data Cassandra
+public interface OrderRepository extends ReactiveMongoRepository<Order, String> {       // For Spring Data MongoDB
 }
