@@ -18,13 +18,13 @@ import org.springframework.data.mongodb.core.mapping.Document;			// For Spring D
 @RequiredArgsConstructor
 @NoArgsConstructor(access = AccessLevel.PRIVATE, force = true)
 //@Entity								// For Spring Data JPA
-//@Table								// For Spring Data Cassandra
+//@Table("ingredients")					// For Spring Data Cassandra
 @Document(collection = "ingredients")	// For Spring Data MongoDB
 public class Ingredient {
 	
 //	@Id				// For Spring Data JPA
 //	@PrimaryKey		// For Spring Data Cassandra
-	@Id
+	@Id				// For Spring Data MongoDB
 	private final String id;
 	private final String name;
 	private final Type type;
