@@ -1,5 +1,21 @@
 spring:
   data:
+    mongodb:
+      host: mongodb.tacocloud.com
+      port: 27018
+      username: tacocloud
+      password: s3cr3tp455w0rd
+      database: tacoclouddb
+#    cassandra:
+#      keyspace-name: tacocloud
+#      schema-action: recreate-drop-unused
+#      contact-points:
+#        - casshost-1.tacocloud.com
+#        - casshost-2.tacocloud.com
+#        - casshost-3.tacocloud.com
+#      port: 9043
+#      username: tacocloud
+#      password: s3cr3tP455w0rd
     rest:
       base-path: /api
   thymeleaf:

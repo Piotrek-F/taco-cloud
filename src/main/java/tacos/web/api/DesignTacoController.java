@@ -115,7 +115,7 @@ public class DesignTacoController {
 	 */
 
 	@GetMapping("/{id}")
-	public Mono<Taco> tacoById(@PathVariable("id") Long id) {
+	public Mono<Taco> tacoById(@PathVariable("id") String id) {
 		return tacoRepo.findById(id);
 	}
 
