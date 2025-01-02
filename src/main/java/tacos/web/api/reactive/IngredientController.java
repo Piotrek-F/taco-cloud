@@ -8,7 +8,6 @@ import reactor.core.publisher.Flux;
 import tacos.Ingredient;
 import tacos.data.reactive.IngredientRepository;
 
-
 @RestController
 @RequestMapping(path = "/ingredients", produces = "application/json")
 public class IngredientController {
